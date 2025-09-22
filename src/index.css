@@ -1,0 +1,427 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vietnamese Educational Design System - Ho Chi Minh Ideology Website
+All colors MUST be HSL. Vietnamese flag inspired colors with scholarly aesthetics.
+*/
+
+@layer base {
+  :root {
+    /* Vietnamese Flag Colors */
+    --vietnam-red: 0 85% 43%; /* Deep Vietnamese red */
+    --vietnam-gold: 49 100% 50%; /* Vietnamese star gold */
+    --vietnam-red-light: 0 75% 55%; /* Lighter red variant */
+    --vietnam-gold-light: 49 90% 65%; /* Lighter gold variant */
+
+    /* Scholarly Color Palette */
+    --scholarly-navy: 220 40% 15%; /* Deep scholarly navy */
+    --scholarly-gray: 215 15% 25%; /* Professional gray */
+    --parchment: 45 30% 95%; /* Parchment background */
+    --ink-black: 220 20% 8%; /* Rich ink black */
+
+    /* Core Design Tokens */
+    --background: 45 25% 97%; /* Warm white background */
+    --foreground: 220 20% 8%; /* Ink black text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 8%;
+
+    --primary: 0 85% 43%; /* Vietnam red */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 49 100% 50%; /* Vietnam gold */
+    --secondary-foreground: 220 20% 8%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 49 90% 65%; /* Light gold accent */
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 95%;
+    --ring: 0 85% 43%;
+
+    --radius: 0.75rem;
+
+    /* Custom Gradients */
+    --gradient-vietnam: linear-gradient(
+      135deg,
+      hsl(var(--vietnam-red)),
+      hsl(var(--vietnam-gold))
+    );
+    --gradient-scholarly: linear-gradient(
+      180deg,
+      hsl(var(--parchment)),
+      hsl(var(--background))
+    );
+    --gradient-cinematic: linear-gradient(
+      45deg,
+      hsl(var(--scholarly-navy)),
+      hsl(var(--vietnam-red))
+    );
+
+    /* Cinematic Scene Gradients */
+    --cinematic-night: linear-gradient(
+      135deg,
+      #000000 0%,
+      #1a1a1a 50%,
+      #8b0000 100%
+    );
+    --cinematic-fire: linear-gradient(
+      45deg,
+      #2c1810 0%,
+      #8b0000 50%,
+      #dc143c 100%
+    );
+    --cinematic-wind: linear-gradient(
+      180deg,
+      #8b4513 0%,
+      #ffd700 50%,
+      #dc143c 100%
+    );
+    --cinematic-intense: linear-gradient(
+      225deg,
+      #1e3a8a 0%,
+      #dc143c 50%,
+      #ffd700 100%
+    );
+    --cinematic-finale: linear-gradient(
+      135deg,
+      #000000 0%,
+      #8b0000 50%,
+      #ffd700 100%
+    );
+
+    /* Cinematic Overlays */
+    --overlay-dark: rgba(0, 0, 0, 0.6);
+    --overlay-fire: radial-gradient(
+      circle at center,
+      rgba(220, 20, 60, 0.3) 0%,
+      transparent 70%
+    );
+    --overlay-light: radial-gradient(
+      circle at 30% 40%,
+      rgba(255, 215, 0, 0.2) 0%,
+      transparent 50%
+    );
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -5px hsl(var(--vietnam-red) / 0.1);
+    --shadow-gold: 0 5px 20px -3px hsl(var(--vietnam-gold) / 0.2);
+
+    /* Typography */
+    --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --vietnam-heading: "Playfair Display", serif;
+    --vietnam-body: "Crimson Text", serif;
+    --cinematic-title: "Merriweather", serif;
+    --cinematic-dialogue: "Inter", sans-serif;
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 45 25% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 45 25% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 45 25% 95%;
+
+    --primary: 0 75% 55%; /* Lighter red for dark mode */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 49 90% 65%; /* Lighter gold for dark mode */
+    --secondary-foreground: 220 30% 8%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 49 80% 60%;
+    --accent-foreground: 220 30% 8%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 0 75% 55%;
+
+    /* Dark mode gradients */
+    --gradient-vietnam: linear-gradient(
+      135deg,
+      hsl(var(--vietnam-red-light)),
+      hsl(var(--vietnam-gold-light))
+    );
+    --gradient-scholarly: linear-gradient(
+      180deg,
+      hsl(var(--background)),
+      hsl(220 25% 12%)
+    );
+    --gradient-cinematic: linear-gradient(
+      45deg,
+      hsl(var(--scholarly-navy)),
+      hsl(var(--vietnam-red-light))
+    );
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Vietnamese Typography */
+  .vietnam-heading {
+    @apply font-bold tracking-tight;
+    font-family: var(--vietnam-heading);
+    text-shadow: 0 2px 4px hsl(var(--vietnam-red) / 0.1);
+  }
+
+  .vietnam-body {
+    font-family: var(--vietnam-body);
+    line-height: 1.6;
+  }
+
+  .cinematic-title {
+    font-family: var(--cinematic-title);
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .cinematic-dialogue {
+    font-family: var(--cinematic-dialogue);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .cinematic-subtitle {
+    font-family: var(--cinematic-dialogue);
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+  }
+
+  .scholarly-text {
+    @apply leading-relaxed text-foreground/90;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Custom Animations */
+  .fade-slide-up {
+    animation: fadeSlideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .typing-effect {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--vietnam-gold));
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  /* Hover Animations */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: hsl(var(--vietnam-gold));
+  }
+}
+
+/* Cinematic Effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(220, 20, 60, 0.3);
+  }
+}
+
+@keyframes fireGlow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 60px rgba(220, 20, 60, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 100px rgba(255, 69, 0, 0.5);
+  }
+}
+
+@keyframes slowPan {
+  0% {
+    transform: scale(1) translateX(0);
+  }
+  100% {
+    transform: scale(1.05) translateX(-2%);
+  }
+}
+
+@keyframes cinematicTyping {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blinkCursor {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: rgba(255, 215, 0, 0.9);
+  }
+}
+
+.typing-effect-cinematic {
+  overflow: hidden;
+  border-right: 3px solid rgba(255, 215, 0, 0.9);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  animation: cinematicTyping 3s steps(40, end),
+    blinkCursor 0.75s step-end infinite;
+}
+
+.cinematic-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.fire-effect {
+  animation: fireGlow 2s ease-in-out infinite;
+}
+
+.slow-pan {
+  animation: slowPan 20s ease-in-out infinite alternate;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Cinematic Elements */
+@layer components {
+  .cinematic-scene {
+    @apply min-h-screen relative overflow-hidden flex items-center justify-center;
+    background: var(--gradient-cinematic);
+  }
+
+  .vietnam-blockquote {
+    @apply border-l-4 border-primary pl-6 py-4 my-6 bg-accent/10 rounded-r-lg;
+    font-style: italic;
+    position: relative;
+  }
+
+  .vietnam-blockquote::before {
+    content: "\201C";
+    @apply text-4xl text-primary font-bold absolute -left-2 -top-2;
+  }
+
+  .accordion-content {
+    @apply px-6 pb-6 scholarly-text;
+  }
+
+  .quiz-option {
+    @apply p-4 rounded-lg border-2 border-border bg-card hover:bg-accent/20 cursor-pointer transition-all duration-300;
+  }
+
+  .quiz-option:hover {
+    @apply border-primary transform scale-[1.02];
+  }
+
+  .quiz-option.correct {
+    @apply bg-green-50 border-green-500 text-green-800;
+  }
+
+  .quiz-option.incorrect {
+    @apply bg-red-50 border-red-500 text-red-800;
+  }
+}
